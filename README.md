@@ -187,6 +187,14 @@ avaliados as referências de escala e cor, o desvio de cor, a resolução espaci
 o ângulo de captura, o reflexo, o enquadramento e o ITA da pele perilesional.
 A orientação retornada foi `revisar-criterios-nao-avaliados`.
 
+**Foto escura e desfocada**
+
+![Resposta HTTP 200 no Swagger com o veredito rejeitada](docs/images/swagger-foto-rejeitada.jpg)
+
+**Foto nítida e bem iluminada**
+
+![Resposta HTTP 200 no Swagger com o veredito aceita-com-ressalva](docs/images/swagger-foto-aceita-com-ressalva.jpg)
+
 ## Autenticação e limites
 
 Toda operação clínica exige `Authorization: Bearer <token>`. Leituras de
