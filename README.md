@@ -182,6 +182,7 @@ Os dois testes usaram JPEGs sintéticos de 960 × 720 px preparados com
 
 | Foto escura e desfocada | Foto nítida e bem iluminada |
 | :---: | :---: |
+| [<img src="docs/images/foto-sintetica-baixa-luz.jpg" alt="Foto sintética original escura e desfocada" width="300">](docs/images/foto-sintetica-baixa-luz.jpg) | [<img src="docs/images/foto-sintetica-nitida.jpg" alt="Foto sintética original nítida e bem iluminada" width="300">](docs/images/foto-sintetica-nitida.jpg) |
 | [<img src="docs/images/swagger-foto-rejeitada.jpg" alt="Resposta HTTP 200 no Swagger com o veredito rejeitada" width="300">](docs/images/swagger-foto-rejeitada.jpg) | [<img src="docs/images/swagger-foto-aceita-com-ressalva.jpg" alt="Resposta HTTP 200 no Swagger com o veredito aceita-com-ressalva" width="300">](docs/images/swagger-foto-aceita-com-ressalva.jpg) |
 
 Na primeira foto, a nitidez abaixo de 100 gerou o motivo `desfocada` e a
