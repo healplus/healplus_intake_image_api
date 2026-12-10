@@ -1,6 +1,6 @@
 """Generate a synthetic FHIR intake request without patient data.
 
-Run with the project's Python environment; the output contains an actual JPEG
+Run with Python and Pillow. The output contains an actual JPEG
 and is suitable for exercising the API contract, not for clinical validation.
 """
 

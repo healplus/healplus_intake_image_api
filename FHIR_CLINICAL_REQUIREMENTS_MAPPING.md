@@ -298,7 +298,7 @@ subconjunto estrutural implementado, e não a veracidade clínica do registro.
 Use o gerador [examples/build_payload.py](examples/build_payload.py):
 
 ```powershell
-uv run python examples/build_payload.py --output synthetic-payload.json
+uv run --with Pillow python examples/build_payload.py --output synthetic-payload.json
 ```
 
 O arquivo gerado contém o Parameters completo, Bundle.identifier, referências

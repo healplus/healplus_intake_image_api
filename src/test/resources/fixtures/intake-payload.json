@@ -1,0 +1,599 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "bundle",
+      "resource": {
+        "resourceType": "Bundle",
+        "id": "assessment-001",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "urn:uuid:10000000-0000-1000-8000-000000000001",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "patient-001",
+              "identifier": [
+                {
+                  "system": "https://healplus.com.br/fhir/NamingSystem/paciente",
+                  "value": "PSEUD-00001"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:20000000-0000-4000-8000-000000000001",
+            "resource": {
+              "resourceType": "Practitioner",
+              "id": "practitioner-001",
+              "identifier": [
+                {
+                  "system": "https://healplus.com.br/fhir/NamingSystem/profissional",
+                  "value": "PROF-00001"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:30000000-0000-4000-8000-000000000001",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "encounter-001",
+              "status": "finished",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "period": {
+                "start": "2026-10-19T21:50:00Z"
+              },
+              "participant": [
+                {
+                  "individual": {
+                    "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:40000000-0000-4000-8000-000000000001",
+            "resource": {
+              "resourceType": "Condition",
+              "id": "wound-001",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://healplus.com.br/fhir/CodeSystem/categoria-condicao",
+                      "code": "ferida",
+                      "version": "1.1.0"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/tipo-ferida",
+                    "code": "ulcera-venosa",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "recordedDate": "2026-10-19T22:00:00Z",
+              "recorder": {
+                "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+              },
+              "bodySite": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://healplus.com.br/fhir/CodeSystem/localizacao-anatomica",
+                      "code": "maleolo-medial-esquerdo",
+                      "version": "1.1.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:50000000-0000-4000-8000-000000000001",
+            "resource": {
+              "resourceType": "Media",
+              "id": "media-001",
+              "status": "completed",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/media-type",
+                    "code": "image"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "createdDateTime": "2026-10-19T21:55:00Z",
+              "operator": {
+                "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+              },
+              "bodySite": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/localizacao-anatomica",
+                    "code": "maleolo-medial-esquerdo",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "content": {
+                "contentType": "image/jpeg",
+                "data": "__JPEG__"
+              },
+              "width": 64,
+              "height": 48
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000001",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-dim",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "dimensoes-ferida",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/localizacao-anatomica",
+                    "code": "maleolo-medial-esquerdo",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "derivedFrom": [
+                {
+                  "reference": "urn:uuid:50000000-0000-4000-8000-000000000001"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000002",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-tecido",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "tecido-ferida",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "code": "maleolo-medial-esquerdo"
+                  }
+                ]
+              },
+              "derivedFrom": [
+                {
+                  "reference": "urn:uuid:50000000-0000-4000-8000-000000000001"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000003",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-inf",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "sinais-infeccao-ferida",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "code": "maleolo-medial-esquerdo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000004",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-exs",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "exsudato-ferida",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "code": "maleolo-medial-esquerdo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000005",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-bord",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "bordas-ferida",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "code": "maleolo-medial-esquerdo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000006",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-pele",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "pele-perilesional",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "code": "maleolo-medial-esquerdo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:60000000-0000-4000-8000-000000000007",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "obs-qualidade",
+              "status": "final",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                      "code": "exam"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://healplus.com.br/fhir/CodeSystem/avaliacao-ferida",
+                    "code": "qualidade-captura-imagem",
+                    "version": "1.1.0"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "urn:uuid:10000000-0000-1000-8000-000000000001"
+              },
+              "encounter": {
+                "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+              },
+              "focus": [
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "effectiveDateTime": "2026-10-19T22:00:00Z",
+              "issued": "2026-10-19T22:10:00Z",
+              "performer": [
+                {
+                  "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "bodySite": {
+                "coding": [
+                  {
+                    "code": "maleolo-medial-esquerdo"
+                  }
+                ]
+              },
+              "derivedFrom": [
+                {
+                  "reference": "urn:uuid:50000000-0000-4000-8000-000000000001"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "urn:uuid:70000000-0000-4000-8000-000000000001",
+            "resource": {
+              "resourceType": "Provenance",
+              "id": "prov-001",
+              "target": [
+                {
+                  "reference": "urn:uuid:30000000-0000-4000-8000-000000000001"
+                },
+                {
+                  "reference": "urn:uuid:40000000-0000-4000-8000-000000000001"
+                },
+                {
+                  "reference": "urn:uuid:50000000-0000-4000-8000-000000000001"
+                },
+                {
+                  "reference": "urn:uuid:60000000-0000-4000-8000-000000000001"
+                }
+              ],
+              "recorded": "2026-10-19T22:10:00Z",
+              "activity": {
+                "coding": [
+                  {
+                    "code": "captura-dados-clinicos"
+                  }
+                ]
+              },
+              "agent": [
+                {
+                  "type": {
+                    "coding": [
+                      {
+                        "code": "author"
+                      }
+                    ]
+                  },
+                  "who": {
+                    "reference": "urn:uuid:20000000-0000-4000-8000-000000000001"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "identifier": {
+          "system": "https://healplus.com.br/fhir/NamingSystem/avaliacao-sintetica",
+          "value": "assessment-001"
+        }
+      }
+    }
+  ]
+}
