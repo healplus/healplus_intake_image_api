@@ -164,27 +164,28 @@ Para testar outra foto, gere um novo JSON. Reenviar o mesmo JSON retorna
 HTTP `200` com a mesma `Task`. Alterar o conteúdo com o mesmo
 `Bundle.identifier` retorna HTTP `409`.
 
-#### Comparação de quatro fotos testadas no Swagger
+#### Comparação de cinco fotos testadas no Swagger
 
-Os quatro testes usaram JPEGs sintéticos de 960 × 720 px preparados com
-`examples/build_photo_payload.py`. Em todos, o envio retornou HTTP `202`, a
-`Task` chegou a `completed` e a consulta da `Observation` retornou HTTP `200`.
+Os cinco testes usaram JPEGs sintéticos preparados com `examples/build_photo_payload.py`.
+As quatro primeiras fotos têm 960 × 720 px. A quinta é uma versão de
+320 × 240 px da segunda. Em todos, o envio retornou HTTP `202`, a `Task`
+chegou a `completed` e a consulta da `Observation` retornou HTTP `200`.
 
-| Métrica | Foto escura e desfocada | Foto nítida e bem iluminada | Foto nítida e superexposta | Foto nítida e subexposta |
-|---|---:|---:|---:| ---: |
-| Nitidez (limiar técnico de 100) | 0,469767 | 318,117719 | 718,175311 | 624,756935 |
-| Exposição média (escala de 0 a 1) | 0,150784 | 0,633365 | 0,936215 | 0,072453 |
-| Fração de pixels subexpostos (limite de 0,4) | 0 | 0 | 0 | 0,846720 |
-| Fração de pixels saturados (limite de 0,4) | 0 | 0,000005 | 0,856125 | 0 |
-| Menor dimensão | 720 px | 720 px | 720 px | 720 px |
-| Escore global | 0,452584 | 0,999999 | 0,785969 | 0,788320 |
-| Veredito técnico | `rejeitada` | `aceita-com-ressalva` | `rejeitada` | `rejeitada` |
-| Motivo do veredito | `desfocada` | `criterios-nao-avaliados` | `superexposta` | `subexposta` |
+| Métrica | Foto escura e desfocada | Foto nítida e bem iluminada | Foto nítida e superexposta | Foto nítida e subexposta | Foto de baixa resolução |
+|---|---:|---:|---:| ---: | ---: |
+| Nitidez (limiar técnico de 100) | 0,469767 | 318,117719 | 718,175311 | 624,756935 | 615,756276 |
+| Exposição média (escala de 0 a 1) | 0,150784 | 0,633365 | 0,936215 | 0,072453 | 0,633322 |
+| Fração de pixels subexpostos (limite de 0,4) | 0 | 0 | 0 | 0,846720 | 0 |
+| Fração de pixels saturados (limite de 0,4) | 0 | 0,000005 | 0,856125 | 0 | 0 |
+| Menor dimensão (mínimo técnico de 512 px) | 720 px | 720 px | 720 px | 720 px | 240 px |
+| Escore global | 0,452584 | 0,999999 | 0,785969 | 0,788320 | 0,893750 |
+| Veredito técnico | `rejeitada` | `aceita-com-ressalva` | `rejeitada` | `rejeitada` | `rejeitada` |
+| Motivo do veredito | `desfocada` | `criterios-nao-avaliados` | `superexposta` | `subexposta` | `baixa-resolucao` |
 
-| Foto escura e desfocada | Foto nítida e bem iluminada | Foto nítida e superexposta | Foto nítida e subexposta |
-| :---: | :---: | :---: | :---: |
-| [<img src="docs/images/foto-sintetica-baixa-luz.jpg" alt="Foto sintética original escura e desfocada" width="170">](docs/images/foto-sintetica-baixa-luz.jpg) | [<img src="docs/images/foto-sintetica-nitida.jpg" alt="Foto sintética original nítida e bem iluminada" width="170">](docs/images/foto-sintetica-nitida.jpg) | [<img src="docs/images/foto-sintetica-superexposta.jpg" alt="Foto sintética original nítida e superexposta" width="170">](docs/images/foto-sintetica-superexposta.jpg) | [<img src="docs/images/foto-sintetica-subexposta.jpg" alt="Foto sintética original nítida e subexposta" width="170">](docs/images/foto-sintetica-subexposta.jpg) |
-| [<img src="docs/images/swagger-foto-rejeitada.jpg" alt="Resposta HTTP 200 no Swagger com o veredito rejeitada" width="170">](docs/images/swagger-foto-rejeitada.jpg) | [<img src="docs/images/swagger-foto-aceita-com-ressalva.jpg" alt="Resposta HTTP 200 no Swagger com o veredito aceita-com-ressalva" width="170">](docs/images/swagger-foto-aceita-com-ressalva.jpg) | [<img src="docs/images/swagger-foto-superexposta.jpg" alt="Resposta HTTP 200 no Swagger com o motivo superexposta e a orientação ajustar-iluminacao" width="170">](docs/images/swagger-foto-superexposta.jpg) | [<img src="docs/images/swagger-foto-subexposta.jpg" alt="Resposta HTTP 200 no Swagger com o motivo subexposta e a orientação ajustar-iluminacao" width="170">](docs/images/swagger-foto-subexposta.jpg) |
+| Foto escura e desfocada | Foto nítida e bem iluminada | Foto nítida e superexposta | Foto nítida e subexposta | Foto de baixa resolução |
+| :---: | :---: | :---: | :---: | :---: |
+| [<img src="docs/images/foto-sintetica-baixa-luz.jpg" alt="Foto sintética original escura e desfocada" width="145">](docs/images/foto-sintetica-baixa-luz.jpg) | [<img src="docs/images/foto-sintetica-nitida.jpg" alt="Foto sintética original nítida e bem iluminada" width="145">](docs/images/foto-sintetica-nitida.jpg) | [<img src="docs/images/foto-sintetica-superexposta.jpg" alt="Foto sintética original nítida e superexposta" width="145">](docs/images/foto-sintetica-superexposta.jpg) | [<img src="docs/images/foto-sintetica-subexposta.jpg" alt="Foto sintética original nítida e subexposta" width="145">](docs/images/foto-sintetica-subexposta.jpg) | [<img src="docs/images/foto-sintetica-baixa-resolucao.jpg" alt="Foto sintética nítida e bem iluminada de 320 por 240 pixels" width="145">](docs/images/foto-sintetica-baixa-resolucao.jpg) |
+| [<img src="docs/images/swagger-foto-rejeitada.jpg" alt="Resposta HTTP 200 no Swagger com o veredito rejeitada" width="145">](docs/images/swagger-foto-rejeitada.jpg) | [<img src="docs/images/swagger-foto-aceita-com-ressalva.jpg" alt="Resposta HTTP 200 no Swagger com o veredito aceita-com-ressalva" width="145">](docs/images/swagger-foto-aceita-com-ressalva.jpg) | [<img src="docs/images/swagger-foto-superexposta.jpg" alt="Resposta HTTP 200 no Swagger com o motivo superexposta e a orientação ajustar-iluminacao" width="145">](docs/images/swagger-foto-superexposta.jpg) | [<img src="docs/images/swagger-foto-subexposta.jpg" alt="Resposta HTTP 200 no Swagger com o motivo subexposta e a orientação ajustar-iluminacao" width="145">](docs/images/swagger-foto-subexposta.jpg) | [<img src="docs/images/swagger-foto-baixa-resolucao.jpg" alt="Resposta HTTP 200 no Swagger com o motivo baixa-resolucao e a orientação aumentar-resolucao" width="145">](docs/images/swagger-foto-baixa-resolucao.jpg) |
 
 Na primeira foto, a nitidez abaixo de 100 gerou o motivo `desfocada` e a
 orientação `estabilizar-e-focar`. Na segunda, a nitidez superou esse limiar
@@ -202,6 +203,11 @@ A quarta foto também superou o limiar de nitidez e teve escore global de `0,788
 Com **84,672%** dos pixels subexpostos, a imagem excedeu o limite técnico de
 **40%**. A `Observation` registrou `subexposta` e retornou a orientação
 `ajustar-iluminacao`.
+
+A quinta foto manteve exposição semelhante à segunda e superou o limiar de
+nitidez. O lado menor, de **240 px**, ficou abaixo do mínimo técnico de
+**512 px**. A `Observation` registrou `baixa-resolucao` e retornou a orientação
+`aumentar-resolucao`.
 
 ## Autenticação e limites
 
