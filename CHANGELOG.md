@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## Em desenvolvimento
+
+- API e worker migrados para Java 21, Spring Boot e HAPI FHIR R4.
+- Flyway substitui o Alembic. Bancos existentes exigem o baseline descrito no [README](README.md).
+- O reenvio de pacotes recebidos pela versão Python pode retornar 409. Consulte as [divergências da migração](knowledge/divergencias-da-versao-python.md).
+
 ## 0.2.0 — 17 de novembro de 2026
 
 Esta versão transforma o intake em uma fila persistida de análise técnica de

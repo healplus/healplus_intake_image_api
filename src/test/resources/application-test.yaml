@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:healplus;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+healplus:
+  fhir-base-url: http://localhost/api/fhir/r4
+  api-client-tokens: '{"test-client":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","other-client":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}'
+  worker:
+    enabled: false
+    once: false

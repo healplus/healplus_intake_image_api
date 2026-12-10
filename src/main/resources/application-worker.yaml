@@ -1,0 +1,7 @@
+# Processo separado da fila: ./mvnw spring-boot:run -Dspring-boot.run.profiles=worker
+spring:
+  main:
+    web-application-type: none
+healplus:
+  worker:
+    enabled: true

@@ -1,5 +1,7 @@
 # Validação local da API de qualidade de imagem
 
+> Evidência histórica da [versão Python](https://github.com/healplus/healplus_intake_image_api/tree/ea2e9eb58c6ad9bad0578fc103288c8a28a10887). Para verificar a versão Java, siga os comandos de teste do [README](../README.md).
+
 Em 17 de novembro de 2026, a implementação da API 0.2.0 passou em 87 testes
 automatizados e nos sete cenários de integração do roteiro PostgreSQL. A
 compilação dos módulos Python e a verificação de espaços do diff também

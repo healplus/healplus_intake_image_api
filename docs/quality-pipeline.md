@@ -1,5 +1,7 @@
 # Pipeline de qualidade de imagem HealPlus
 
+> Este guia registra o pipeline da versão Python. Os comandos operacionais Java estão no [README](../README.md). As diferenças de comportamento estão no [registro da migração](../knowledge/divergencias-da-versao-python.md).
+
 Este documento descreve o contrato e a operação da API 0.2.0, com perfis FHIR R4
 1.1.0 e algoritmo técnico demonstrativo 0.1.0. Ele acompanha a implementação
 das lacunas prioritárias identificadas no relatório técnico. A situação dos 42
@@ -17,17 +19,17 @@ ressalva: critérios essenciais de escala, cor e captura continuam não avaliado
 
 | Módulo | Responsabilidade |
 |---|---|
-| [main.py](../src/healplus_intake_image_api/main.py) | Aplicação FastAPI, limite do corpo antes do parser JSON e respostas de erro OperationOutcome. |
-| [routes/avaliacao_ferida.py](../src/healplus_intake_image_api/api/routes/avaliacao_ferida.py) | Submissão, negociação HTTP, status 202/200 e leituras condicionais autenticadas. |
-| [schemas/avaliacao_ferida.py](../src/healplus_intake_image_api/schemas/avaliacao_ferida.py) | Envelope Parameters, recursos clínicos, cardinalidades e regras de referência entre recursos. |
-| [schemas/fhir.py](../src/healplus_intake_image_api/schemas/fhir.py) | Primitivas FHIR, versões de Coding/Meta e conferência de Attachment. |
-| [core/image_validation.py](../src/healplus_intake_image_api/core/image_validation.py) | JPEG, limites, orientação, EXIF sensível e ICC sRGB. |
-| [services/avaliacao_ferida.py](../src/healplus_intake_image_api/services/avaliacao_ferida.py) | Hash da requisição, idempotência, tradução de falhas e leituras por cliente. |
-| [repositories/avaliacao_ferida.py](../src/healplus_intake_image_api/repositories/avaliacao_ferida.py) | UUIDs, reescrita de referências, persistência transacional e reconstrução dos JSONs de leitura. |
-| [core/security.py](../src/healplus_intake_image_api/core/security.py) e [core/audit.py](../src/healplus_intake_image_api/core/audit.py) | Autenticação por cliente, auditoria de acesso e evento de criação atômico com o intake. |
-| [services/quality.py](../src/healplus_intake_image_api/services/quality.py) | Seleção e reivindicação da fila, métricas, resultados, tentativas e recuperação. |
-| [worker.py](../src/healplus_intake_image_api/worker.py) | Processo de consumo contínuo ou de uma passagem da fila. |
-| [routes/conformance.py](../src/healplus_intake_image_api/api/routes/conformance.py) | CapabilityStatement, OperationDefinition, perfis e terminologia técnica publicados. |
+| [main.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/main.py) | Aplicação FastAPI, limite do corpo antes do parser JSON e respostas de erro OperationOutcome. |
+| [routes/avaliacao_ferida.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/api/routes/avaliacao_ferida.py) | Submissão, negociação HTTP, status 202/200 e leituras condicionais autenticadas. |
+| [schemas/avaliacao_ferida.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/schemas/avaliacao_ferida.py) | Envelope Parameters, recursos clínicos, cardinalidades e regras de referência entre recursos. |
+| [schemas/fhir.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/schemas/fhir.py) | Primitivas FHIR, versões de Coding/Meta e conferência de Attachment. |
+| [core/image_validation.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/core/image_validation.py) | JPEG, limites, orientação, EXIF sensível e ICC sRGB. |
+| [services/avaliacao_ferida.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/services/avaliacao_ferida.py) | Hash da requisição, idempotência, tradução de falhas e leituras por cliente. |
+| [repositories/avaliacao_ferida.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/repositories/avaliacao_ferida.py) | UUIDs, reescrita de referências, persistência transacional e reconstrução dos JSONs de leitura. |
+| [core/security.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/core/security.py) e [core/audit.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/core/audit.py) | Autenticação por cliente, auditoria de acesso e evento de criação atômico com o intake. |
+| [services/quality.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/services/quality.py) | Seleção e reivindicação da fila, métricas, resultados, tentativas e recuperação. |
+| [worker.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/worker.py) | Processo de consumo contínuo ou de uma passagem da fila. |
+| [routes/conformance.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/api/routes/conformance.py) | CapabilityStatement, OperationDefinition, perfis e terminologia técnica publicados. |
 
 O percurso de uma avaliação é o seguinte:
 
@@ -139,8 +141,8 @@ submetido não recebe as entradas de resultado adicionadas depois pelo worker.
 
 ## Validação do JPEG
 
-As regras estão em [image_validation.py](../src/healplus_intake_image_api/core/image_validation.py)
-e [Attachment](../src/healplus_intake_image_api/schemas/fhir.py). A aplicação
+As regras estão em [image_validation.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/core/image_validation.py)
+e [Attachment](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/schemas/fhir.py). A aplicação
 rejeita o arquivo; ela não remove EXIF, gira pixels ou recompõe a fotografia.
 Assim, os hashes continuam identificando exatamente os bytes enviados.
 
@@ -179,7 +181,7 @@ prova de origem em um aparelho específico.
 
 ## Algoritmo técnico demonstrativo
 
-O algoritmo está em [quality.py](../src/healplus_intake_image_api/services/quality.py),
+O algoritmo está em [quality.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/services/quality.py),
 com `ALGORITHM_VERSION=0.1.0` e pré-processamento
 `grayscale-thumbnail-512-v1`. Ele mede a fotografia inteira, sem segmentar
 ferida, pele perilesional ou cartão. O JPEG original permanece intacto.
@@ -236,7 +238,7 @@ entre dispositivos, ambientes, tipos de ferida ou tons de pele.
 
 ## Ciclo da Task e recuperação da fila
 
-Os campos do modelo estão em [models/avaliacao_ferida.py](../src/healplus_intake_image_api/models/avaliacao_ferida.py).
+Os campos do modelo estão em [models/avaliacao_ferida.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/models/avaliacao_ferida.py).
 Cada Bundle novo inicia exatamente uma Task com `attempts=0` e prazo em
 `deadline_at`, refletido em `Task.restriction.period.end`. O prazo é contado
 da submissão, incluindo espera na fila; o padrão é 120 segundos e não é um
@@ -335,7 +337,7 @@ referências 0,75 e 0,55. Há componente de integridade de arquivo, critérios
 não calculados, motivos e orientações em português. As notas mantêm o caráter
 assistivo e experimental. O resultado herda `meta.security` da Media quando
 o rótulo estava presente. Motivos e orientações técnicas são códigos fechados
-publicados nos [recursos de conformidade](../src/healplus_intake_image_api/api/routes/conformance.py).
+publicados nos [recursos de conformidade](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/api/routes/conformance.py).
 
 Um `Device` de algoritmo é criado por análise da Task, compartilhado entre os
 resultados daquela Task. Ele contém `DeviceDefinition` e versões tipadas de
@@ -426,7 +428,7 @@ reconstruídas, sem anexar automaticamente saídas criadas depois. Os resultados
 são encontrados por Task.output e pelas rotas de recurso.
 
 A revisão Alembic
-[20261116_02](../migrations/versions/20261116_02_quality_pipeline.py) sucede
+[20261116_02](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/migrations/versions/20261116_02_quality_pipeline.py) sucede
 `20261021_01`. Ela adiciona propriedade e fingerprint ao pacote, restrição
 única de idempotência, campos duráveis do worker e tabela de auditoria. Também
 remove as cópias de `content.data` dos JSONs de Bundle, entradas e imagem,
@@ -454,7 +456,7 @@ avalie volume, duração e janela de manutenção antes de aplicá-la a uma base
 
 ## Configuração e execução operacional
 
-As variáveis são lidas por [Settings](../src/healplus_intake_image_api/core/config.py)
+As variáveis são lidas por [Settings](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/src/healplus_intake_image_api/core/config.py)
 do ambiente e do `.env`; campos de Compose adicionais são ignorados pela
 aplicação. Não publique `.env` com segredos no repositório.
 
@@ -568,13 +570,13 @@ uv run python scripts/verify_postgres.py
 A suíte cobre contrato HTTP/FHIR, JPEG real, ICC, EXIF, limites com chunks,
 idempotência, isolamento, auditoria e falhas de sua transação, navegação de
 referências, métricas, múltiplas fotografias, retry, prazo, lease e fencing.
-Os testes estão em [tests](../tests), especialmente
-[test_image_validation.py](../tests/test_image_validation.py),
-[test_quality_worker.py](../tests/test_quality_worker.py),
-[test_worker_integration.py](../tests/test_worker_integration.py) e
-[test_request_limits_and_audit_failures.py](../tests/test_request_limits_and_audit_failures.py).
+Os testes estão em [tests](https://github.com/healplus/healplus_intake_image_api/tree/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/tests), especialmente
+[test_image_validation.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/tests/test_image_validation.py),
+[test_quality_worker.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/tests/test_quality_worker.py),
+[test_worker_integration.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/tests/test_worker_integration.py) e
+[test_request_limits_and_audit_failures.py](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/tests/test_request_limits_and_audit_failures.py).
 
-O [roteiro PostgreSQL](../scripts/verify_postgres.py) cria container próprio com
+O [roteiro PostgreSQL](https://github.com/healplus/healplus_intake_image_api/blob/ea2e9eb58c6ad9bad0578fc103288c8a28a10887/scripts/verify_postgres.py) cria container próprio com
 nome aleatório e dados temporários, aplica migrações sobre snapshot legado,
 verifica armazenamento único/quarentena, restauração em downgrade, novo upgrade,
 `alembic check`, HTTP, replay e concorrência de submissões/workers. Ele não usa
