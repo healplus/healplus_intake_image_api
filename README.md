@@ -109,6 +109,61 @@ com as migrações Flyway fica no grupo `postgres` e requer Docker:
 .\mvnw.cmd test -Ppostgres
 ```
 
+### Testar outra foto pelo Swagger
+
+Use uma foto de teste sem dados de pacientes. Inicie o PostgreSQL, a API e o
+worker conforme [Executar localmente](#executar-localmente) e execute o exemplo a
+partir da raiz do repositório, com o uv disponível.
+
+1. **Gere o payload.** Ajuste o caminho da foto e execute no PowerShell.
+
+   ```powershell
+   $foto = 'C:\caminho\para\minha-foto.jpg'
+   $payload = Join-Path $env:TEMP 'healplus-payload-outra-foto.json'
+   uv run --with Pillow python examples/build_photo_payload.py $foto --output $payload
+   if ($LASTEXITCODE -eq 0) {
+       Get-Content -LiteralPath $payload -Raw | Set-Clipboard
+   }
+   ```
+
+   O [script](examples/build_photo_payload.py) gera um `Parameters` com o
+   `Bundle` de teste e um `Bundle.identifier` novo. Ele corrige a orientação,
+   limita o maior lado a 2.048 pixels e gera um JPEG com ICC sRGB e sem EXIF. O
+   `Media` contém as dimensões e o `content` recebe o JPEG em Base64, o tamanho
+   em bytes e o SHA-1 em Base64. O worker analisa os bytes desse JPEG gerado.
+
+2. **Autorize e envie.** Abra o [Swagger local](http://127.0.0.1:8000/docs).
+   Clique em **Authorize** e cole o valor do token do seu cliente configurado
+   em `API_CLIENT_TOKENS`, sem aspas e sem o prefixo `Bearer`. Em
+   **POST `/api/fhir/r4/$avaliar-feridas`**, clique em **Try it out** e preencha
+   os campos abaixo.
+
+   | Campo | Valor |
+   |---|---|
+   | `Prefer` | `respond-async` |
+   | `Accept` | `application/fhir+json` |
+   | Tipo do corpo | `application/fhir+json` |
+   | **Request body** | Conteúdo completo do JSON gerado |
+
+   Clique em **Execute**. O HTTP `202` indica que a submissão foi aceita.
+   Copie o `id` da `Task` no corpo da resposta ou no cabeçalho `Content-Location`.
+
+3. **Acompanhe a Task.** Em **GET `/api/fhir/r4/{resourceType}/{resourceId}`**,
+   clique em **Try it out**. Digite `Task` em `resourceType`, cole o ID em
+   `resourceId` e informe `application/fhir+json` em `Accept`. Clique em
+   **Execute** com o mesmo token. Enquanto `status` estiver `accepted` ou
+   `in-progress`, repita a consulta após o intervalo de `Retry-After`. Quando a
+   Task estiver `completed`, procure `Observation/<id>` em
+   `output[].valueReference.reference`.
+
+4. **Leia o resultado.** No mesmo GET, informe `Observation` em `resourceType` e
+   apenas o ID em `resourceId`. O HTTP `200` retorna o veredito técnico em
+   `valueCodeableConcept.coding[0].code` e as métricas em `component`.
+
+Para testar outra foto, gere um novo JSON. Reenviar o mesmo JSON retorna
+HTTP `200` com a mesma `Task`. Alterar o conteúdo com o mesmo
+`Bundle.identifier` retorna HTTP `409`.
+
 ## Autenticação e limites
 
 Toda operação clínica exige `Authorization: Bearer <token>`. Leituras de

@@ -28,8 +28,13 @@ def concept(system: str, code: str) -> dict:
     return {"coding": [coding]}
 
 
-def build_payload(identifier: str | None = None) -> dict:
-    """Create one synthetic assessment with a generated sRGB JPEG."""
+def build_payload(
+    identifier: str | None = None,
+    *,
+    photo: Image.Image | None = None,
+    jpeg_quality: int = 95,
+) -> dict:
+    """Create one synthetic assessment with an embedded sRGB JPEG."""
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     names = ["patient", "practitioner", "encounter", "wound", "capture", "media", "provenance"]
     refs = {name: f"urn:uuid:{uuid4()}" for name in names}
@@ -77,14 +82,16 @@ def build_payload(identifier: str | None = None) -> dict:
         "version": [{"type": {"text": "aplicativo"}, "value": "0.2.0"}],
     })
 
-    image = Image.new("RGB", (640, 640), (135, 135, 135))
-    draw = ImageDraw.Draw(image)
-    for y in range(0, 640, 32):
-        for x in range(0, 640, 32):
-            draw.rectangle((x, y, x + 31, y + 31), fill=(90, 90, 90) if (x + y) // 32 % 2 else (180, 180, 180))
-    draw.text((15, 15), "HEALPLUS SYNTHETIC TEST IMAGE", fill=(20, 20, 20))
+    if photo is None:
+        photo = Image.new("RGB", (640, 640), (135, 135, 135))
+        draw = ImageDraw.Draw(photo)
+        for y in range(0, 640, 32):
+            for x in range(0, 640, 32):
+                draw.rectangle((x, y, x + 31, y + 31),
+                               fill=(90, 90, 90) if (x + y) // 32 % 2 else (180, 180, 180))
+        draw.text((15, 15), "HEALPLUS SYNTHETIC TEST IMAGE", fill=(20, 20, 20))
     image_bytes = io.BytesIO()
-    image.save(image_bytes, format="JPEG", quality=95,
+    photo.save(image_bytes, format="JPEG", quality=jpeg_quality,
                icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
     jpeg = image_bytes.getvalue()
     add("media", {
@@ -92,7 +99,7 @@ def build_payload(identifier: str | None = None) -> dict:
         "type": concept("http://terminology.hl7.org/CodeSystem/media-type", "image"),
         "subject": patient, "encounter": encounter, "createdDateTime": now,
         "operator": professional, "bodySite": location, "device": {"reference": refs["capture"]},
-        "width": 640, "height": 640,
+        "width": photo.width, "height": photo.height,
         "content": {"contentType": "image/jpeg", "data": base64.b64encode(jpeg).decode(),
                     "size": len(jpeg), "hash": base64.b64encode(hashlib.sha1(jpeg).digest()).decode()},
     }, "HealPlusImagemClinica")
