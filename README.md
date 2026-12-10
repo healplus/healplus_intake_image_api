@@ -164,6 +164,29 @@ Para testar outra foto, gere um novo JSON. Reenviar o mesmo JSON retorna
 HTTP `200` com a mesma `Task`. Alterar o conteúdo com o mesmo
 `Bundle.identifier` retorna HTTP `409`.
 
+#### Comparação de duas fotos testadas no Swagger
+
+Os dois testes usaram JPEGs sintéticos de 960 × 720 px preparados com
+`examples/build_photo_payload.py`. Em ambos, o envio retornou HTTP `202`, a
+`Task` chegou a `completed` e a consulta da `Observation` retornou HTTP `200`.
+
+| Métrica | Foto escura e desfocada | Foto nítida e bem iluminada |
+|---|---:|---:|
+| Nitidez (limiar técnico de 100) | 0,469767 | 318,117719 |
+| Exposição média (escala de 0 a 1) | 0,150784 | 0,633365 |
+| Fração de pixels subexpostos | 0 | 0 |
+| Fração de pixels saturados | 0 | 0,000005 |
+| Menor dimensão | 720 px | 720 px |
+| Escore global | 0,452584 | 0,999999 |
+| Veredito técnico | `rejeitada` | `aceita-com-ressalva` |
+
+Na primeira foto, a nitidez abaixo de 100 gerou o motivo `desfocada` e a
+orientação `estabilizar-e-focar`. Na segunda, a nitidez superou esse limiar
+e a ressalva foi `criterios-nao-avaliados`. A `Observation` marcou como não
+avaliados as referências de escala e cor, o desvio de cor, a resolução espacial,
+o ângulo de captura, o reflexo, o enquadramento e o ITA da pele perilesional.
+A orientação retornada foi `revisar-criterios-nao-avaliados`.
+
 ## Autenticação e limites
 
 Toda operação clínica exige `Authorization: Bearer <token>`. Leituras de
